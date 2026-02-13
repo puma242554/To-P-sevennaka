@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💗</title>
+
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:sans-serif;background:#000;color:#fff;overflow:hidden}
+
+    .page{display:none;width:100vw;height:100vh;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px}
+    .active{display:flex}
+
+    button{padding:14px 26px;border-radius:22px;border:none;background:#ffb6d9;color:#000;font-size:18px;margin-top:20px;cursor:pointer}
+
+    /* HACK SCREEN */
+    #hackScreen{background:#000;position:relative}
+    #matrix{position:absolute;inset:0;color:#00ff88;font-size:12px;white-space:pre-wrap;opacity:.85;padding:10px}
+    #hackDone{font-size:42px;display:none}
+
+    /* CHAT */
+    .chatBox{width:92%;max-width:420px;height:70vh;background:#111;border-radius:20px;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+    .msg{padding:10px 14px;border-radius:16px;max-width:70%;animation:fade .3s ease}
+    .left{background:#333;align-self:flex-start}
+    .right{background:#ffb6d9;color:#000;align-self:flex-end}
+
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+    /* GIFTS */
+    .gifts{display:flex;gap:12px;font-size:48px}
+    .gift{cursor:pointer}
+
+    /* MUSIC LINK INPUT */
+    input{padding:12px;border-radius:12px;border:none;width:80%;max-width:300px;font-size:16px;text-align:center}
+
+  </style>
+</head>
+<body>
+
+<!-- PAGE 0 HACK -->
+<div class="page active" id="hackScreen" onclick="nextPage(1)">
+  <div id="matrix"></div>
+  <h1 id="hackDone">ระบบนี้ถูกแฮ็กด้วยเธอแล้ว 💗</h1>
+</div>
+
+<!-- PAGE 1 PASSWORD -->
+<div class="page" id="page1">
+  <h2>ลืมรหัสผ่านรึยังน้าาา</h2>
+
+<div id="display" style="font-size:32px;letter-spacing:6px;margin:20px">____</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,80px);gap:10px;justify-content:center">
+  <button onclick="press(1)">1</button>
+  <button onclick="press(2)">2</button>
+  <button onclick="press(3)">3</button>
+  <button onclick="press(4)">4</button>
+  <button onclick="press(5)">5</button>
+  <button onclick="press(6)">6</button>
+  <button onclick="press(7)">7</button>
+  <button onclick="press(8)">8</button>
+  <button onclick="press(9)">9</button>
+  <button onclick="clearPass()">ลบ</button>
+  <button onclick="press(0)">0</button>
+  <button onclick="submitPass()">ตกลง</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 CHAT -->
+<div class="page" id="page2">
+  <div class="chatBox" id="chat"></div>
+  <button onclick="nextPage(3)">ต่อไป</button>
+</div>
+
+<!-- PAGE 3 TIMER -->
+<div class="page" id="page3">
+  <h2>คุยกันมานานเท่าไหร่แล้วน้าาาา</h2>
+  <h1 id="timer"></h1>
+  <button onclick="nextPage(4)">ต่อไป</button>
+</div>
+
+<!-- PAGE 4 GIFTS -->
+<div class="page" id="page4">
+  <h2>ของขวัญให้สำหรับคนดี 🎁</h2>
+  <div class="gifts">
+    <div class="gift" onclick="เธอเล่นเกมเคยปวดนิ้วบ้างไหมอ่ะไม่อยากมาเล่นสิ่งนุ่มๆบนตัวเราบ้างหรออ(1)">🎁</div>
+    <div class="gift" onclick="หนาวมั้ยคะด้านในตัวหนูอุ่นน้าา(2)">🎁</div>
+    <div class="gift" onclick="หิวน้ำอ่ะเเต่เป็นน้ำขุ่นๆนะ(3)">🎁</div>
+    <div class="gift" onclick="จะตรุษจีนเเล้วตี๋เดียวที่อยากได้อาจไม่ใช่พี่เเต่อาจจะเป็นตี๋ที่เเหก(4)">🎁</div>
+    <div class="gift" onclick="มาต่อยมวยกันไหมคะมวยลำคิด(5)">🎁</div>
+  </div>
+  <button onclick="nextPage(5)">ต่อไป</button>
+</div>
+
+<!-- PAGE 5 SAD -->
+<div class="page" id="page5">
+  <h1>ถ้าวันไหนหนูไม่อยู่…</h1>
+  <p>อย่าลืมนะว่ามีคนเคยรักพี่มากแค่ไหน</p>
+  <button onclick="nextPage(6)">ต่อไป</button>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div class="page" id="page6">
+  <h1>อยู่คุยทะลึ่งๆไปด้วยกัน นานๆน้าา 💗</h1>
+  <button onclick="nextPage(7)">เปิดเพลง</button>
+</div>
+
+<!-- PAGE 7 MUSIC LINK -->
+<div class="page" id="page7">
+  <h2> เพลงนี้หนูให้พี่น้าา 🎵</h2>
+  <input id="musicLink" placeholder="https://youtu.be/1oKSSCffUes?si=Cakh0N4boK4xvBl5" />
+  <button onclick="playMusic()">เล่นเพลง</button>
+  <div id="player" style="margin-top:20px"></div>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n)?.classList.add('active');
+}
+
+/* PASSWORD */
+function checkPass(){
+  if(document.getElementById('pass').value==='24062554') nextPage(2);
+  else alert('รหัสผิด งอน 😤');
+}
+
+/* MATRIX TYPE EFFECT */
+const text = 'ACCESSING SYSTEM...\nBYPASS SECURITY...\nINJECT LOVE.EXE...\nSUCCESS...';
+let i = 0;
+function typeHack(){
+  if(i < text.length){
+    matrix.textContent += text.charAt(i);
+    i++;
+    setTimeout(typeHack, 25);
+  }else{
+    hackDone.style.display='block';
+  }
+}
+typeHack();
+
+/* CHAT MESSAGES */
+const messages = [
+  ['left','อยากจีบหรอ55'],
+  ['right','เห้อ กะจะไม่บอกโป้ะจนได้'],
+  ['left','ทำไมอะ หน้าเราหวานอ่อ'],
+  ['right','อืมชอบคนเเบบนั้น พอลองคุยก็สนุกปากดี🤣🤣'],
+  ['left','ไม่ได้ดีเเค่ปาก'],
+  ['right','เเล้วอะไรดีอีกล่ะ'],
+  ['left','จีบไม่ติดอย่าโกรธนะ'],
+  ['right','อันนี้คืออนุญาติเเล้วออ'],
+  ['left','ใช่ นอนละนะ ฝันดีนะ'],
+  ['right','ฝันดี เหล่ากง']
+];
+
+let ci=0;
+function playChat(){
+  if(ci>=messages.length) return;
+
+  const div=document.createElement('div');
+  div.className='msg '+messages[ci][0];
+  div.textContent=messages[ci][1];
+
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+
+  ci++;
+  setTimeout(playChat,1200);
+}
+setTimeout(playChat,800);
+
+/* TIMER */
+const start=new Date('2025-12-21T16:32:00');
+setInterval(()=>{
+  const diff=new Date()-start;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff/3600000)%24;
+  const m=Math.floor(diff/60000)%60;
+  const s=Math.floor(diff/1000)%60;
+  timer.textContent=`${d} วัน ${h} ชม ${m} นาที ${s} วิ`;
+},1000);
+
+/* GIFTS */
+function openGift(n){
+  alert('ไม่มีอะไรหรอกเเค่อยากบอกคำเดิมถึงเเม้จะเลี่ยนไปหน่อยก็เถอะ '+n+' หนูขอให้พี่รู้นะ ว่าหนูจะตั้งใจดูเเลหัวใจของพี่ให้ดี เท่าที่หนูรักครอบครัวของหนูเลย💗');
+}
+
+/* MUSIC */
+function playMusic(){
+  const link=document.getElementById('musicLink').value;
+  if(!link) return alert('https://youtu.be/1bjVXQ4OCQc?si=GHaWzfzGgvVgoMhl');
+
+  const embed = link.replace('watch?v=','embed/');
+
+  player.innerHTML=`<iframe width="300" height="170" src="${embed}" frameborder="0" allowfullscreen></iframe>`;
+}
+
+let password = '';
+
+function press(num){
+  if(password.length >= 8) return;
+  password += num;
+  updateDisplay();
+}
+
+function clearPass(){
+  password = '';
+  updateDisplay();
+}
+
+function updateDisplay(){
+  const hidden = '*'.repeat(password.length);
+  display.textContent = hidden || '____';
+}
+
+function submitPass(){
+  if(password === '24062554'){
+    nextPage(2);
+  }else{
+    alert('รหัสผิด งอน 😤');
+    clearPass();
+  }
+}
+</script>
+
+ 
+</body>
+</html>
